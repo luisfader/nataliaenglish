@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 4 · A date in Moscow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script>
+window.LESSON = {
+  num: 4,
+  title: "A date in Moscow",
+  script: "red roses & chocolate cake",
+  lead: "Наталья, сегодня у нас свидание в кафе. Вы научитесь вежливо заказывать, благодарить, говорить комплименты — и узнаете названия цветов.",
+  textTitle: "Our date",
+  textSub: "Наше свидание · Текст и диалог",
+  portrait: {initial: "♥", name: "Saturday evening", place: "Café · Moscow"},
+  petals: ['🌹','♥','☕','♡'],
+  dict: {
+    "today":          ["сегодня", "[тудэ́й]"],
+    "is":             ["есть, является", "[из]"],
+    "saturday":       ["суббота", "[сэ́тэрдэй]"],
+    "luis":           ["Луис", "[луи́с]"],
+    "and":            ["и", "[энд]"],
+    "i":              ["я", "[ай]"],
+    "have":           ["имеем → у нас есть", "[хэв]", "Luis and I have… — У нас с Луисом есть…"],
+    "a date":         ["свидание", "[э дэйт]"],
+    "he gives":       ["он дарит, он даёт", "[хи гивз]"],
+    "me":             ["мне", "[ми]"],
+    "red":            ["красные, красный", "[рэд]"],
+    "roses":          ["розы", "[ро́узиз]"],
+    "we go":          ["мы идём", "[уи го́у]"],
+    "to a café":      ["в кафе", "[ту э кафэ́й]"],
+    "in the centre":  ["в центре", "[ин зэ сэ́нтэр]"],
+    "of moscow":      ["Москвы", "[ов мо́скоу]"],
+    "good evening":   ["добрый вечер", "[гуд и́внинг]"],
+    "what would you like": ["что бы Вы хотели?", "[уот вуд ю лайк]", "вежливый вопрос официанта"],
+    "i would like":   ["я бы хотела", "[ай вуд лайк]", "вежливо; коротко: I'd like [айд лайк]"],
+    "a cup of":       ["чашку", "[э кап ов]"],
+    "tea":            ["чай", "[ти]"],
+    "please":         ["пожалуйста", "[плиз]"],
+    "for me":         ["для меня, мне", "[фор ми]"],
+    "a coffee":       ["кофе (одну чашку)", "[э ко́фи]"],
+    "a piece of":     ["кусочек", "[э пис ов]"],
+    "chocolate cake": ["шоколадный торт", "[чо́клит кэйк]"],
+    "here you are":   ["вот, пожалуйста", "[хиэ ю ар]", "так говорят, когда что-то подают"],
+    "thank you":      ["спасибо", "[сэнк ю]"],
+    "the cake":       ["торт", "[зэ кэйк]"],
+    "delicious":      ["очень вкусный", "[дили́шэс]"],
+    "you are":        ["ты (есть) / Вы (есть)", "[ю ар]", "в английском «ты» и «Вы» — одно слово: you"],
+    "beautiful":      ["красивая, прекрасная", "[бью́тифул]"],
+    "my love":        ["любовь моя", "[май лав]"],
+    "i am":           ["я (есть)", "[ай эм]"],
+    "very":           ["очень", "[вэ́ри]"],
+    "happy":          ["счастлива, счастливый", "[хэ́пи]"],
+    "it is":          ["это (есть)", "[ит из]"],
+    "a perfect":      ["идеальный", "[э пё́рфикт]"],
+    "evening":        ["вечер", "[и́внинг]"]
+  },
+  story: [
+    ["[Today] [is] [Saturday]. [Luis] [and] [I] [have] [a date].", "Сегодня суббота. У нас с Луисом свидание."],
+    ["[He gives] [me] [red] [roses].", "Он дарит мне красные розы."],
+    ["[We go] [to a café] [in the centre] [of Moscow].", "Мы идём в кафе в центре Москвы."],
+    ["[Good evening]! [What would you like]?", "Добрый вечер! Что бы Вы хотели?", "Waiter"],
+    ["[I would like] [a cup of] [tea], [please].", "Я бы хотела чашку чая, пожалуйста.", "Natalia"],
+    ["[And] [for me] — [a coffee] [and] [a piece of] [chocolate cake], [please].", "А мне — кофе и кусочек шоколадного торта, пожалуйста.", "Luis"],
+    ["[Here you are].", "Вот, пожалуйста.", "Waiter"],
+    ["[Thank you]! [The cake] [is] [delicious]!", "Спасибо! Торт очень вкусный!", "Natalia"],
+    ["[You are] [beautiful] [today].", "Ты сегодня прекрасна.", "Luis"],
+    ["[Thank you], [my love]. [I am] [very] [happy].", "Спасибо, любовь моя. Я очень счастлива.", "Natalia"],
+    ["[It is] [a perfect] [evening].", "Это идеальный вечер."]
+  ],
+  vocab: [
+    ["a date","💑","свидание","[э дэйт]"],
+    ["roses","🌹","розы","[ро́узиз]"],
+    ["café","☕","кафе","[кафэ́й]"],
+    ["waiter","🤵","официант","[уэ́йтэр]"],
+    ["tea","🍵","чай","[ти]"],
+    ["cup","🫖","чашка","[кап]"],
+    ["cake","🍰","торт","[кэйк]"],
+    ["chocolate","🍫","шоколад","[чо́клит]"],
+    ["please","🙏","пожалуйста","[плиз]"],
+    ["thank you","💐","спасибо","[сэнк ю]"],
+    ["delicious","😋","очень вкусный","[дили́шэс]"],
+    ["perfect","✨","идеальный","[пё́рфикт]"],
+    ["today","📅","сегодня","[тудэ́й]"],
+    ["Saturday","🗓️","суббота","[сэ́тэрдэй]"],
+    ["centre","📍","центр","[сэ́нтэр]"],
+    ["give","🎁","дарить, давать","[гив]"]
+  ],
+  grammar: [
+    {l:"I would like …, please.", r:"Я бы хотела …, пожалуйста. Самый вежливый способ заказать",
+     ex:[["I would like a cup of tea, please.","Я бы хотела чашку чая, пожалуйста."],["I would like a coffee, please.","Я бы хотела кофе, пожалуйста."]]},
+    {l:"a cup of · a piece of", r:"чашка … · кусочек …",
+     ex:[["a cup of tea","чашка чая"],["a piece of cake","кусочек торта"]]},
+    {l:"You are …", r:"Ты … / Вы … — в английском это одно и то же слово!",
+     ex:[["You are beautiful.","Ты прекрасна. / Вы прекрасны."]]},
+    {l:"Colours", r:"Цвета · нажмите, чтобы услышать",
+     chips:[["red","красный","#c8343f"],["pink","розовый","#f2a3b6"],["white","белый","#ffffff"],["black","чёрный","#222"],
+            ["blue","синий","#3b62c4"],["green","зелёный","#3f9a5a"],["yellow","жёлтый","#f2cf3c"],["purple","фиолетовый","#8a4fb5"]]},
+    {l:"red roses", r:"Цвет стоит перед предметом, как в русском",
+     ex:[["red roses","красные розы"],["a white cup","белая чашка"]]}
+  ],
+  quiz1: [
+    {q:"a date", answer:"свидание", options:["свидание","суббота","подарок"]},
+    {q:"delicious", answer:"очень вкусный", options:["красивый","очень вкусный","идеальный"]},
+    {q:"red", answer:"красный", options:["белый","розовый","красный"]},
+    {q:"please", answer:"пожалуйста", options:["спасибо","пожалуйста","привет"]},
+    {q:"Here you are.", answer:"Вот, пожалуйста.", options:["Вот, пожалуйста.","Ты здесь.","Добрый вечер."]}
+  ],
+  quiz2: [
+    {pre:"I would", post:"a cup of tea.", answer:"like", options:["like","love","have"], ru:"Я бы хотела чашку чая."},
+    {pre:"A coffee,", post:".", answer:"please", options:["please","thank you","today"], ru:"Кофе, пожалуйста."},
+    {pre:"Here you", post:".", answer:"are", options:["are","is","am"], ru:"Вот, пожалуйста."},
+    {pre:"He gives me red", post:".", answer:"roses", options:["roses","tea","evening"], ru:"Он дарит мне красные розы."},
+    {pre:"The cake is", post:"!", answer:"delicious", options:["delicious","Saturday","please"], ru:"Торт очень вкусный!"}
+  ],
+  turn: {
+    sub: "Ваша очередь · закажите в кафе и скажите комплимент",
+    opener: "Good evening!",
+    rows: [["I would like","a cup of coffee",", please."],["And a piece of","chocolate cake",", please."],["The roses are","red"],["I am very","happy"]]
+  },
+  footerEn: "What a perfect evening!",
+  footerRu: "Какой чудесный вечер! Вы прошли первые четыре урока ♥"
+};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

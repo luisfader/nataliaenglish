@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 · This is Luis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script>
+window.LESSON = {
+  num: 2,
+  title: "This is Luis",
+  script: "the man I love",
+  lead: "Наталья, сегодня Вы научитесь рассказывать о другом человеке: «он», «она», «мы», «его», «её». А рассказывать мы будем о самом важном человеке ♥",
+  textTitle: "My boyfriend",
+  textSub: "Мой любимый · Текст",
+  portrait: {initial: "L", name: "Luis", place: "Argentina · Аргентина"},
+  petals: ['🌹','♥','🌸','♡'],
+  dict: {
+    "hello":       ["привет", "[хэло́у]"],
+    "again":       ["снова, опять", "[эге́н]"],
+    "this is":     ["это", "[зис из]", "так представляют человека: This is Luis."],
+    "luis":        ["Луис", "[луи́с]"],
+    "he is":       ["он (есть)", "[хи из]", "коротко: he's [хиз]"],
+    "she is":      ["она (есть)", "[ши из]", "коротко: she's [шиз]"],
+    "i am":        ["я (есть)", "[ай эм]"],
+    "we are":      ["мы (есть)", "[уи ар]", "коротко: we're [уиэ]"],
+    "my":          ["мой, моя", "[май]"],
+    "his":         ["его", "[хиз]", "his — только о мужчине"],
+    "her":         ["её", "[хё]", "her — только о женщине"],
+    "boyfriend":   ["парень, любимый", "[бо́йфренд]"],
+    "girlfriend":  ["девушка, любимая", "[гё́рлфренд]"],
+    "from":        ["из", "[фром]"],
+    "argentina":   ["Аргентина", "[арджэнти́на]"],
+    "russia":      ["Россия", "[ра́ша]"],
+    "is":          ["есть, является", "[из]", "часто на русский не переводится"],
+    "very":        ["очень", "[вэ́ри]"],
+    "far":         ["далеко", "[фар]"],
+    "a writer":    ["писатель", "[э ра́йтэр]"],
+    "a musician":  ["музыкант", "[э мьюзи́шн]"],
+    "and":         ["и", "[энд]"],
+    "he writes":   ["он пишет", "[хи райтс]", "he + глагол + s"],
+    "books":       ["книги", "[букс]"],
+    "songs":       ["песни", "[сонгз]"],
+    "kind":        ["добрый", "[кайнд]"],
+    "smart":       ["умный", "[смарт]"],
+    "romantic":    ["романтичный", "[рома́нтик]"],
+    "says":        ["говорит", "[сэз]"],
+    "name is":     ["имя (есть) → зовут", "[нэйм из]", "Her name is… — Её зовут…"],
+    "natalia":     ["Наталья", "[ната́лиа]"],
+    "happy":       ["счастливые, счастливый", "[хэ́пи]"],
+    "together":    ["вместе", "[тугэ́зэр]"]
+  },
+  story: [
+    ["[Hello] [again]!", "Снова здравствуйте!"],
+    ["[This is] [Luis].", "Это Луис."],
+    ["[He is] [my] [boyfriend].", "Он мой любимый (мой парень)."],
+    ["[He is] [from] [Argentina]. [Argentina] [is] [very] [far] [from] [Russia].", "Он из Аргентины. Аргентина очень далеко от России."],
+    ["[He is] [a writer] [and] [a musician].", "Он писатель и музыкант."],
+    ["[He writes] [books] [and] [songs].", "Он пишет книги и песни."],
+    ["[He is] [kind], [smart] [and] [romantic].", "Он добрый, умный и романтичный."],
+    ["[Luis] [says]: «[She is] [my] [girlfriend]. [Her] [name is] [Natalia].»", "Луис говорит: «Она моя любимая (моя девушка). Её зовут Наталья.»"],
+    ["[I am] [his] [girlfriend]. [We are] [happy] [together]!", "Я его девушка. Мы счастливы вместе!"]
+  ],
+  vocab: [
+    ["he","👨","он","[хи]"],
+    ["she","👩","она","[ши]"],
+    ["we","👫","мы","[уи]"],
+    ["boyfriend","💑","любимый, парень","[бо́йфренд]"],
+    ["girlfriend","💐","любимая, девушка","[гё́рлфренд]"],
+    ["writer","✍️","писатель","[ра́йтэр]"],
+    ["musician","🎹","музыкант","[мьюзи́шн]"],
+    ["songs","🎶","песни","[сонгз]"],
+    ["kind","🤍","добрый","[кайнд]"],
+    ["smart","💡","умный","[смарт]"],
+    ["romantic","🌹","романтичный","[рома́нтик]"],
+    ["happy","😊","счастливый","[хэ́пи]"],
+    ["together","💞","вместе","[тугэ́зэр]"],
+    ["far","✈️","далеко","[фар]"],
+    ["Argentina","🇦🇷","Аргентина","[арджэнти́на]"],
+    ["Russia","🇷🇺","Россия","[ра́ша]"]
+  ],
+  grammar: [
+    {l:"This is …", r:"Это … (так знакомят с человеком)",
+     ex:[["This is Luis.","Это Луис."],["This is Natalia.","Это Наталья."]]},
+    {l:"He is … / She is …", r:"Он … / Она … (и снова «is» нельзя пропускать)",
+     ex:[["He is from Argentina.","Он из Аргентины."],["She is from Russia.","Она из России."]]},
+    {l:"I am · he is · she is · we are", r:"У глагола «быть» три формы: am, is, are",
+     chips:[["I am","я"],["he is","он"],["she is","она"],["we are","мы"]]},
+    {l:"my · his · her", r:"мой · его · её",
+     ex:[["His name is Luis.","Его зовут Луис."],["Her name is Natalia.","Её зовут Наталья."]]},
+    {l:"a writer, a musician", r:"Перед профессией ставим «a»",
+     ex:[["He is a writer.","Он писатель."],["She is an artist.","Она художница. (an — перед гласным звуком)"]]}
+  ],
+  quiz1: [
+    {q:"boyfriend", answer:"любимый, парень", options:["любимый, парень","брат","друг"]},
+    {q:"together", answer:"вместе", options:["далеко","вместе","очень"]},
+    {q:"happy", answer:"счастливый", options:["умный","добрый","счастливый"]},
+    {q:"songs", answer:"песни", options:["книги","песни","слова"]},
+    {q:"her", answer:"её", options:["его","её","мой"]}
+  ],
+  quiz2: [
+    {pre:"This", post:"Luis.", answer:"is", options:["is","am","are"], ru:"Это Луис."},
+    {pre:"He is", post:"Argentina.", answer:"from", options:["from","and","his"], ru:"Он из Аргентины."},
+    {pre:"", post:"name is Natalia.", answer:"Her", options:["Her","His","He"], ru:"Её зовут Наталья."},
+    {pre:"We", post:"happy together.", answer:"are", options:["are","is","am"], ru:"Мы счастливы вместе."},
+    {pre:"He is a", post:"and a musician.", answer:"writer", options:["writer","city","coffee"], ru:"Он писатель и музыкант."}
+  ],
+  turn: {
+    sub: "Ваша очередь · расскажите о дорогом Вам человеке",
+    opener: "Hello!",
+    rows: [["This is","Luis"],["He is from","Argentina"],["He is","kind"],["We are","happy"]]
+  },
+  footerEn: "Beautiful, Natalia!",
+  footerRu: "Прекрасно! Вы уже умеете рассказывать о любимом человеке ♥"
+};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

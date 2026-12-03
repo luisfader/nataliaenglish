@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 · Our day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script>
+window.LESSON = {
+  num: 3,
+  title: "Our day",
+  script: "from morning to night",
+  lead: "Наталья, в этом уроке — один наш день: от утреннего кофе до «спокойной ночи». Вы узнаете, как говорить о том, что делаете каждый день, и как называть время.",
+  textTitle: "A day with you",
+  textSub: "День вместе · Текст",
+  portrait: {initial: "♥", name: "Natalia & Luis", place: "Moscow · Москва"},
+  petals: ['☀️','♥','🌙','♡'],
+  dict: {
+    "good morning":   ["доброе утро", "[гуд мо́рнинг]"],
+    "i wake up":      ["я просыпаюсь", "[ай уэйк ап]"],
+    "at seven":       ["в семь (часов)", "[эт сэ́вэн]", "at + число = в … часов"],
+    "i drink":        ["я пью", "[ай дринк]"],
+    "coffee":         ["кофе", "[ко́фи]"],
+    "with":           ["с", "[уиз]"],
+    "milk":           ["молоко", "[милк]"],
+    "luis":           ["Луис", "[луи́с]"],
+    "sends":          ["присылает, отправляет", "[сэндз]", "he / she + глагол + s"],
+    "me":             ["мне, меня", "[ми]"],
+    "a message":      ["сообщение", "[э мэ́сидж]"],
+    "my love":        ["любовь моя", "[май лав]"],
+    "i work":         ["я работаю", "[ай уёрк]"],
+    "from nine":      ["с девяти", "[фром найн]"],
+    "to five":        ["до пяти", "[ту файв]"],
+    "in the afternoon":["днём", "[ин зи афтэрну́н]"],
+    "i paint":        ["я рисую", "[ай пэйнт]"],
+    "or":             ["или", "[ор]"],
+    "i read":         ["я читаю", "[ай рид]"],
+    "in the evening": ["вечером", "[ин зи и́внинг]"],
+    "we cook":        ["мы готовим", "[уи кук]"],
+    "dinner":         ["ужин", "[ди́нэр]"],
+    "together":       ["вместе", "[тугэ́зэр]"],
+    "then":           ["потом, затем", "[зэн]"],
+    "we walk":        ["мы гуляем", "[уи уок]"],
+    "in the park":    ["в парке", "[ин зэ парк]"],
+    "plays":          ["играет", "[плэйз]", "he plays — он играет (с буквой s!)"],
+    "the piano":      ["на пианино", "[зэ пиа́ноу]"],
+    "and":            ["и", "[энд]"],
+    "sings":          ["поёт", "[сингз]", "he sings — он поёт (с буквой s!)"],
+    "for me":         ["для меня", "[фор ми]"],
+    "at eleven":      ["в одиннадцать", "[эт илэ́вэн]"],
+    "i go to bed":    ["я ложусь спать", "[ай го́у ту бэд]", "дословно: «я иду в кровать»"],
+    "good night":     ["спокойной ночи", "[гуд найт]"]
+  },
+  story: [
+    ["[Good morning]!", "Доброе утро!"],
+    ["[I wake up] [at seven].", "Я просыпаюсь в семь."],
+    ["[I drink] [coffee] [with] [milk].", "Я пью кофе с молоком."],
+    ["[Luis] [sends] [me] [a message]: «[Good morning], [my love]!»", "Луис присылает мне сообщение: «Доброе утро, любовь моя!»"],
+    ["[I work] [from nine] [to five].", "Я работаю с девяти до пяти."],
+    ["[In the afternoon] [I paint] [or] [I read].", "Днём я рисую или читаю."],
+    ["[In the evening] [we cook] [dinner] [together].", "Вечером мы вместе готовим ужин."],
+    ["[Then] [we walk] [in the park].", "Потом мы гуляем в парке."],
+    ["[Luis] [plays] [the piano] [and] [sings] [for me].", "Луис играет на пианино и поёт для меня."],
+    ["[At eleven] [I go to bed]. [Good night]!", "В одиннадцать я ложусь спать. Спокойной ночи!"]
+  ],
+  vocab: [
+    ["wake up","⏰","просыпаться","[уэйк ап]"],
+    ["drink","☕","пить","[дринк]"],
+    ["milk","🥛","молоко","[милк]"],
+    ["message","💌","сообщение","[мэ́сидж]"],
+    ["work","💼","работать","[уёрк]"],
+    ["paint","🎨","рисовать","[пэйнт]"],
+    ["read","📖","читать","[рид]"],
+    ["cook","🍳","готовить","[кук]"],
+    ["dinner","🍝","ужин","[ди́нэр]"],
+    ["walk","🌳","гулять","[уок]"],
+    ["park","🏞️","парк","[парк]"],
+    ["play the piano","🎹","играть на пианино","[плэй зэ пиа́ноу]"],
+    ["sing","🎤","петь","[синг]"],
+    ["go to bed","🛏️","ложиться спать","[го́у ту бэд]"],
+    ["afternoon","🌤️","день (после обеда)","[афтэрну́н]"],
+    ["good night","🌙","спокойной ночи","[гуд найт]"]
+  ],
+  grammar: [
+    {l:"I / we + глагол", r:"Я, мы — глагол без изменений",
+     ex:[["I drink coffee.","Я пью кофе."],["We walk in the park.","Мы гуляем в парке."]]},
+    {l:"he / she + глагол + s", r:"Он, она — добавляем к глаголу «s». Это главный секрет урока!",
+     ex:[["I play → he plays","я играю → он играет"],["I sing → he sings","я пою → он поёт"],["I send → he sends","я присылаю → он присылает"]]},
+    {l:"at seven", r:"В котором часу? — at + число",
+     ex:[["I wake up at seven.","Я просыпаюсь в семь."],["I go to bed at eleven.","Я ложусь спать в одиннадцать."]]},
+    {l:"1 – 12", r:"Числа · нажмите, чтобы услышать",
+     chips:[["one","1"],["two","2"],["three","3"],["four","4"],["five","5"],["six","6"],
+            ["seven","7"],["eight","8"],["nine","9"],["ten","10"],["eleven","11"],["twelve","12"]]},
+    {l:"in the morning · afternoon · evening", r:"утром · днём · вечером (но: at night — ночью)",
+     chips:[["in the morning","утром"],["in the afternoon","днём"],["in the evening","вечером"],["at night","ночью"]]}
+  ],
+  quiz1: [
+    {q:"I wake up", answer:"я просыпаюсь", options:["я ложусь спать","я просыпаюсь","я работаю"]},
+    {q:"dinner", answer:"ужин", options:["ужин","молоко","парк"]},
+    {q:"together", answer:"вместе", options:["потом","вместе","или"]},
+    {q:"seven", answer:"семь", options:["пять","девять","семь"]},
+    {q:"Good night!", answer:"Спокойной ночи!", options:["Доброе утро!","Спокойной ночи!","Привет!"]}
+  ],
+  quiz2: [
+    {pre:"I", post:"up at seven.", answer:"wake", options:["wake","walk","work"], ru:"Я просыпаюсь в семь."},
+    {pre:"Luis", post:"the piano.", answer:"plays", options:["play","plays","am"], ru:"Луис играет на пианино."},
+    {pre:"We", post:"dinner together.", answer:"cook", options:["cook","cooks","is"], ru:"Мы вместе готовим ужин."},
+    {pre:"I go to bed", post:"eleven.", answer:"at", options:["at","in","from"], ru:"Я ложусь спать в одиннадцать."},
+    {pre:"He", post:"for me.", answer:"sings", options:["sing","sings","are"], ru:"Он поёт для меня."}
+  ],
+  turn: {
+    sub: "Ваша очередь · расскажите о своём дне",
+    opener: "Good morning!",
+    rows: [["I wake up at","seven"],["I drink","coffee"],["In the evening I","read"],["I go to bed at","eleven"]]
+  },
+  footerEn: "Good night, Natalia!",
+  footerRu: "Отличная работа! Теперь Вы можете рассказать о своём дне ♥"
+};
+</script>
+<script src="engine.js"></script>
+</body>
+</html>

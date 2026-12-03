@@ -7,464 +7,115 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#fdf6f3;
-    --paper:#fffaf8;
-    --rose:#c8506b;
-    --rose-dark:#9c3350;
-    --blush:#f6dde2;
-    --blush-2:#fbeaee;
-    --gold:#c9a36a;
-    --ink:#3d2a30;
-    --muted:#8a6f76;
-    --ok:#4e9a7a;
-    --bad:#c8506b;
-    --shadow:0 10px 30px rgba(156,51,80,.10);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
-    background:
-      radial-gradient(circle at 10% 0%, #fbe3e8 0, transparent 40%),
-      radial-gradient(circle at 95% 30%, #fdeee3 0, transparent 35%),
-      var(--bg);
-    line-height:1.6;
-  }
-  .petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-  .petal{position:absolute;top:-30px;font-size:18px;opacity:.55;animation:fall linear infinite}
-  @keyframes fall{
-    to{transform:translateY(110vh) rotate(360deg) translateX(40px)}
-  }
-  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:24px 18px 60px}
-
-  /* Hero */
-  header.hero{text-align:center;padding:40px 10px 26px}
-  .badge{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--rose-dark);background:var(--blush);padding:6px 14px;border-radius:999px}
-  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(40px,8vw,62px);
-    line-height:1.05;margin:16px 0 4px;color:var(--rose-dark)}
-  .script{font-family:'Great Vibes',cursive;font-size:clamp(30px,6vw,40px);color:var(--gold);margin:0}
-  .hero p.lead{color:var(--muted);max-width:520px;margin:14px auto 0}
-  .heart-line{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--rose);margin:22px 0 0}
-  .heart-line::before,.heart-line::after{content:"";height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gold))}
-  .heart-line::after{background:linear-gradient(90deg,var(--gold),transparent)}
-
-  section.card{background:var(--paper);border-radius:22px;padding:26px 22px;margin:22px 0;
-    box-shadow:var(--shadow);border:1px solid #f3dfe3}
-  h2{font-family:'Cormorant Garamond',serif;font-size:30px;margin:0 0 4px;color:var(--rose-dark);font-weight:600}
-  .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-
-  /* Story */
-  .portrait{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-  .avatar{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;
-    background:linear-gradient(135deg,#f4c3cd,#f9e3d3);font-family:'Great Vibes',cursive;font-size:34px;color:var(--rose-dark)}
-  .portrait .name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
-  .portrait .place{color:var(--muted);font-size:14px}
-  .story p{font-family:'Cormorant Garamond',serif;font-size:clamp(23px,4.4vw,27px);line-height:1.75;margin:0 0 6px}
-  .w{cursor:pointer;border-bottom:2px dotted var(--rose);padding:0 2px;border-radius:4px;transition:background .2s,color .2s}
-  .w:hover,.w.active{background:var(--blush);color:var(--rose-dark)}
-  .ru-line{display:none;font-family:'Nunito',sans-serif;font-size:15px;color:var(--muted);margin:-2px 0 12px;font-style:italic}
-  .show-ru .ru-line{display:block}
-  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  button{font-family:inherit}
-  .btn{border:none;cursor:pointer;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;
-    background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(200,80,107,.25);transition:transform .15s,background .2s}
-  .btn:hover{transform:translateY(-1px);background:var(--rose-dark)}
-  .btn.ghost{background:var(--blush-2);color:var(--rose-dark);box-shadow:none}
-  .btn.ghost:hover{background:var(--blush)}
-  .hint{font-size:14px;color:var(--muted);background:var(--blush-2);border-radius:12px;padding:10px 14px;margin:0 0 18px}
-
-  /* Tooltip */
-  #tip{position:fixed;z-index:50;min-width:180px;max-width:260px;background:#fff;border-radius:16px;
-    box-shadow:0 14px 40px rgba(61,42,48,.22);padding:14px 16px 12px;border:1px solid #f1d6dc;
-    opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
-  #tip.on{opacity:1;transform:none;pointer-events:auto}
-  #tip .en{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--rose-dark);line-height:1.1}
-  #tip .pr{font-size:13px;color:var(--gold);margin:2px 0 6px}
-  #tip .ru{font-size:18px;font-weight:700}
-  #tip .note{font-size:13px;color:var(--muted);margin-top:4px}
-  #tip .say{margin-top:10px;border:none;background:var(--blush-2);color:var(--rose-dark);border-radius:999px;
-    padding:6px 12px;font-weight:700;cursor:pointer;font-size:14px}
-
-  /* Vocabulary */
-  .vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .flip{perspective:800px;height:104px;cursor:pointer}
-  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
-  .flip.turned .flip-in{transform:rotateY(180deg)}
-  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:8px}
-  .front{background:linear-gradient(160deg,#fff,var(--blush-2));border:1px solid #f1d6dc}
-  .front .e{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:600;color:var(--rose-dark)}
-  .front .p{font-size:12px;color:var(--gold)}
-  .back{background:linear-gradient(160deg,var(--rose),#e07b8f);color:#fff;transform:rotateY(180deg);font-weight:700;font-size:18px}
-  .emoji{font-size:22px;line-height:1}
-
-  /* Grammar */
-  .gram{display:grid;gap:12px}
-  .rule{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid #f1d6dc}
-  .rule div{padding:12px 14px}
-  .rule .l{background:var(--blush-2);font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--rose-dark)}
-  .rule .r{background:#fff;font-size:16px}
-  .rule .ex{grid-column:1/-1;background:#fff;border-top:1px dashed #efd0d7;font-size:15px;color:var(--muted)}
-  .rule .ex b{color:var(--ink)}
-
-  /* Exercises */
-  .q{margin:0 0 18px}
-  .q .qt{font-weight:700;margin-bottom:8px}
-  .q .qt .big{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--rose-dark)}
-  .opts{display:flex;flex-wrap:wrap;gap:8px}
-  .opt{border:1.5px solid #efc9d1;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:15px;
-    font-weight:600;color:var(--ink);transition:all .15s}
-  .opt:hover{border-color:var(--rose)}
-  .opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
-  .opt.wrong{background:#fbe1e6;border-color:var(--bad);color:var(--bad);animation:shake .3s}
-  .opt:disabled{cursor:default}
-  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-  .blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--rose);text-align:center;color:var(--rose-dark);font-weight:700}
-  .score{text-align:center;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--rose-dark);margin-top:8px;min-height:32px}
-
-  /* Your turn */
-  .yt label{display:block;font-weight:700;margin:10px 0 4px}
-  .yt .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:22px}
-  .yt input{font-family:'Nunito',sans-serif;font-size:16px;border:1.5px solid #efc9d1;border-radius:12px;padding:8px 12px;width:180px;background:#fff;color:var(--ink)}
-  .yt input:focus{outline:none;border-color:var(--rose)}
-  .letter{margin-top:18px;padding:20px;border-radius:16px;background:var(--blush-2);font-family:'Cormorant Garamond',serif;
-    font-size:23px;line-height:1.6;display:none;white-space:pre-line}
-  .letter.on{display:block}
-
-  footer{text-align:center;color:var(--muted);padding:20px 0 0}
-  footer .script{font-size:34px}
-  @media (max-width:520px){
-    section.card{padding:22px 16px}
-    .rule{grid-template-columns:1fr}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="petals" id="petals"></div>
-
-<main>
-  <header class="hero">
-    <span class="badge">Lesson 1 · Урок 1</span>
-    <h1>Hello, I am Natalia</h1>
-    <p class="script">my first English lesson</p>
-    <p class="lead">Наталья, это Ваш первый урок английского. Нажимайте на подчёркнутые слова — Вы увидите перевод и услышите, как они звучат.</p>
-    <div class="heart-line">♥</div>
-  </header>
-
-  <!-- TEXT -->
-  <section class="card" id="text">
-    <h2>About me</h2>
-    <p class="sub">Обо мне · Текст</p>
-    <p class="hint">👆 Нажмите на любое подчёркнутое слово. 🔊 Кнопка внизу прочитает весь текст.</p>
-
-    <div class="portrait">
-      <div class="avatar">N</div>
-      <div>
-        <div class="name">Natalia</div>
-        <div class="place">Moscow · Россия</div>
-      </div>
-    </div>
-
-    <div class="story" id="story"></div>
-
-    <div class="tools">
-      <button class="btn" id="readAll">🔊 Listen · Слушать</button>
-      <button class="btn ghost" id="toggleRu">Показать перевод</button>
-    </div>
-  </section>
-
-  <!-- VOCABULARY -->
-  <section class="card" id="words">
-    <h2>New words</h2>
-    <p class="sub">Новые слова · нажмите на карточку, чтобы перевернуть её</p>
-    <div class="vocab" id="vocab"></div>
-  </section>
-
-  <!-- GRAMMAR -->
-  <section class="card" id="grammar">
-    <h2>Little secrets</h2>
-    <p class="sub">Маленькие секреты грамматики</p>
-    <div class="gram">
-      <div class="rule">
-        <div class="l">I am …</div>
-        <div class="r">Я … (в английском «am» нужно говорить всегда)</div>
-        <div class="ex"><b>I am Natalia.</b> — Я Наталья.<br><b>I am Russian.</b> — Я русская.</div>
-      </div>
-      <div class="rule">
-        <div class="l">My name is …</div>
-        <div class="r">Меня зовут … (дословно: «моё имя есть …»)</div>
-        <div class="ex"><b>My name is Natalia.</b> — Меня зовут Наталья.</div>
-      </div>
-      <div class="rule">
-        <div class="l">I am from …</div>
-        <div class="r">Я из … (город или страна)</div>
-        <div class="ex"><b>I am from Moscow.</b> — Я из Москвы.<br><b>I am from Russia.</b> — Я из России.</div>
-      </div>
-      <div class="rule">
-        <div class="l">I like … / I love …</div>
-        <div class="r">Мне нравится … / Я люблю …</div>
-        <div class="ex"><b>I like music.</b> — Мне нравится музыка.<br><b>I love books.</b> — Я люблю книги.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXERCISE 1 -->
-  <section class="card" id="ex1">
-    <h2>Exercise 1</h2>
-    <p class="sub">Выберите правильный перевод</p>
-    <div id="quiz1"></div>
-    <div class="score" id="score1"></div>
-  </section>
-
-  <!-- EXERCISE 2 -->
-  <section class="card" id="ex2">
-    <h2>Exercise 2</h2>
-    <p class="sub">Вставьте пропущенное слово</p>
-    <div id="quiz2"></div>
-    <div class="score" id="score2"></div>
-  </section>
-
-  <!-- YOUR TURN -->
-  <section class="card yt" id="turn">
-    <h2>Your turn</h2>
-    <p class="sub">Ваша очередь · напишите о себе по-английски</p>
-    <div class="row">My name is <input id="i1" placeholder="Natalia"></div>
-    <div class="row">I am from <input id="i2" placeholder="Moscow"></div>
-    <div class="row">I like <input id="i3" placeholder="music"></div>
-    <div class="row">I love <input id="i4" placeholder="books"></div>
-    <div class="tools">
-      <button class="btn" id="makeLetter">♥ Готово · Done</button>
-      <button class="btn ghost" id="sayLetter">🔊 Listen</button>
-    </div>
-    <div class="letter" id="letter"></div>
-  </section>
-
-  <footer>
-    <p class="script">Well done, Natalia!</p>
-    <p>Вы молодец! До следующего урока ♥</p>
-  </footer>
-</main>
-
-<div id="tip" role="dialog" aria-live="polite">
-  <div class="en"></div>
-  <div class="pr"></div>
-  <div class="ru"></div>
-  <div class="note"></div>
-  <button class="say">🔊 Послушать</button>
-</div>
-
+<main id="app"></main>
 <script>
-/* ---------- Dictionary: English → [Russian, pronunciation, note] ---------- */
-const DICT = {
-  "hello":        ["привет, здравствуйте", "[хэлóу]"],
-  "my name is":   ["меня зовут", "[май нэйм из]", "дословно: «моё имя есть»"],
-  "my":           ["мой, моя, моё", "[май]"],
-  "natalia":      ["Наталья", "[натáлиа]"],
-  "i am":         ["я (есть)", "[ай эм]", "часто говорят коротко: I'm [айм]"],
-  "i":            ["я", "[ай]", "всегда пишется с большой буквы!"],
-  "russian":      ["русская, русский", "[рáшн]"],
-  "from":         ["из", "[фром]"],
-  "moscow":       ["Москва", "[мóскоу]"],
-  "it is":        ["это (есть)", "[ит из]"],
-  "a":            ["(один, какой-то)", "[э]", "маленькое слово перед предметом"],
-  "big":          ["большой", "[биг]"],
-  "and":          ["и", "[энд]"],
-  "beautiful":    ["красивый, красивая", "[бью́тифул]"],
-  "city":         ["город", "[си́ти]"],
-  "i like":       ["мне нравится", "[ай лайк]"],
-  "like":         ["нравиться", "[лайк]"],
-  "music":        ["музыка", "[мьюзик]"],
-  "art":          ["искусство", "[арт]"],
-  "to paint":     ["рисовать (красками)", "[ту пэйнт]"],
-  "i love":       ["я люблю", "[ай лав]"],
-  "love":         ["любить; любовь", "[лав]"],
-  "books":        ["книги", "[букс]", "одна книга — a book"],
-  "long":         ["длинный, долгий", "[лонг]"],
-  "walks":        ["прогулки", "[уокс]"],
-  "coffee":       ["кофе", "[кóфи]"],
-  "in the morning":["утром", "[ин зэ мóрнинг]"],
-  "in the evening":["вечером", "[ин зи и́внинг]"],
-  "i listen to":  ["я слушаю", "[ай лисн ту]"],
-  "i read":       ["я читаю", "[ай рид]"],
-  "life":         ["жизнь", "[лайф]"],
-  "thank you":    ["спасибо", "[сэнк ю]"],
-  "very much":    ["очень (сильно)", "[вэри мач]"],
-  "goodbye":      ["до свидания", "[гудбáй]"]
+window.LESSON = {
+  num: 1,
+  title: "Hello, I am Natalia",
+  script: "my first English lesson",
+  lead: "Наталья, это Ваш первый урок английского. Нажимайте на подчёркнутые слова — Вы увидите перевод и услышите, как они звучат.",
+  textTitle: "About me",
+  textSub: "Обо мне · Текст",
+  portrait: {initial: "N", name: "Natalia", place: "Moscow · Россия"},
+  dict: {
+    "hello":        ["привет, здравствуйте", "[хэло́у]"],
+    "my name is":   ["меня зовут", "[май нэйм из]", "дословно: «моё имя есть»"],
+    "my":           ["мой, моя, моё", "[май]"],
+    "natalia":      ["Наталья", "[ната́лиа]"],
+    "i am":         ["я (есть)", "[ай эм]", "часто говорят коротко: I'm [айм]"],
+    "russian":      ["русская, русский", "[ра́шн]"],
+    "from":         ["из", "[фром]"],
+    "moscow":       ["Москва", "[мо́скоу]"],
+    "it is":        ["это (есть)", "[ит из]"],
+    "a":            ["(один, какой-то)", "[э]", "маленькое слово перед предметом"],
+    "big":          ["большой", "[биг]"],
+    "and":          ["и", "[энд]"],
+    "beautiful":    ["красивый, красивая", "[бью́тифул]"],
+    "city":         ["город", "[си́ти]"],
+    "i like":       ["мне нравится", "[ай лайк]"],
+    "music":        ["музыка", "[мью́зик]"],
+    "art":          ["искусство", "[арт]"],
+    "to paint":     ["рисовать (красками)", "[ту пэйнт]"],
+    "i love":       ["я люблю", "[ай лав]"],
+    "books":        ["книги", "[букс]", "одна книга — a book"],
+    "long":         ["длинный, долгий", "[лонг]"],
+    "walks":        ["прогулки", "[уокс]"],
+    "coffee":       ["кофе", "[ко́фи]"],
+    "in the morning":["утром", "[ин зэ мо́рнинг]"],
+    "in the evening":["вечером", "[ин зи и́внинг]"],
+    "i listen to":  ["я слушаю", "[ай лисн ту]"],
+    "i read":       ["я читаю", "[ай рид]"],
+    "life":         ["жизнь", "[лайф]"],
+    "thank you":    ["спасибо", "[сэнк ю]"],
+    "very much":    ["очень (сильно)", "[вэ́ри мач]"],
+    "goodbye":      ["до свидания", "[гудба́й]"]
+  },
+  story: [
+    ["[Hello]!", "Привет!"],
+    ["[My name is] [Natalia].", "Меня зовут Наталья."],
+    ["[I am] [Russian]. [I am] [from] [Moscow].", "Я русская. Я из Москвы."],
+    ["[It is] [a] [big] [and] [beautiful] [city].", "Это большой и красивый город."],
+    ["[I like] [music] [and] [art]. [I like] [to paint].", "Мне нравится музыка и искусство. Мне нравится рисовать."],
+    ["[I love] [books] [and] [long] [walks].", "Я люблю книги и долгие прогулки."],
+    ["[I like] [coffee] [in the morning].", "Мне нравится кофе утром."],
+    ["[In the evening] [I listen to] [music] [and] [I read].", "Вечером я слушаю музыку и читаю."],
+    ["[I love] [my] [life]!", "Я люблю свою жизнь!"],
+    ["[Thank you] [very much]! [Goodbye]!", "Большое спасибо! До свидания!"]
+  ],
+  vocab: [
+    ["hello","👋","привет","[хэло́у]"],
+    ["my name is","💌","меня зовут","[май нэйм из]"],
+    ["Russian","🪆","русская","[ра́шн]"],
+    ["from","📍","из","[фром]"],
+    ["Moscow","🏙️","Москва","[мо́скоу]"],
+    ["beautiful","🌹","красивый","[бью́тифул]"],
+    ["city","🌆","город","[си́ти]"],
+    ["music","🎵","музыка","[мью́зик]"],
+    ["art","🎨","искусство","[арт]"],
+    ["to paint","🖌️","рисовать","[ту пэйнт]"],
+    ["books","📚","книги","[букс]"],
+    ["walks","🚶‍♀️","прогулки","[уокс]"],
+    ["coffee","☕","кофе","[ко́фи]"],
+    ["morning","🌅","утро","[мо́рнинг]"],
+    ["evening","🌙","вечер","[и́внинг]"],
+    ["life","💖","жизнь","[лайф]"]
+  ],
+  grammar: [
+    {l:"I am …", r:"Я … (в английском «am» нужно говорить всегда)",
+     ex:[["I am Natalia.","Я Наталья."],["I am Russian.","Я русская."]]},
+    {l:"My name is …", r:"Меня зовут … (дословно: «моё имя есть …»)",
+     ex:[["My name is Natalia.","Меня зовут Наталья."]]},
+    {l:"I am from …", r:"Я из … (город или страна)",
+     ex:[["I am from Moscow.","Я из Москвы."],["I am from Russia.","Я из России."]]},
+    {l:"I like … / I love …", r:"Мне нравится … / Я люблю …",
+     ex:[["I like music.","Мне нравится музыка."],["I love books.","Я люблю книги."]]}
+  ],
+  quiz1: [
+    {q:"beautiful", answer:"красивый", options:["красивый","большой","длинный"]},
+    {q:"city", answer:"город", options:["кофе","город","жизнь"]},
+    {q:"I love", answer:"я люблю", options:["я читаю","я слушаю","я люблю"]},
+    {q:"books", answer:"книги", options:["книги","прогулки","музыка"]},
+    {q:"in the evening", answer:"вечером", options:["утром","вечером","из Москвы"]}
+  ],
+  quiz2: [
+    {pre:"My", post:"is Natalia.", answer:"name", options:["name","city","love"], ru:"Меня зовут Наталья."},
+    {pre:"I am", post:"Moscow.", answer:"from", options:["and","from","my"], ru:"Я из Москвы."},
+    {pre:"I", post:"music.", answer:"like", options:["like","am","is"], ru:"Мне нравится музыка."},
+    {pre:"I am", post:".", answer:"Russian", options:["Moscow","Russian","coffee"], ru:"Я русская."},
+    {pre:"I love my", post:"!", answer:"life", options:["life","walks","big"], ru:"Я люблю свою жизнь!"}
+  ],
+  turn: {
+    sub: "Ваша очередь · напишите о себе по-английски",
+    opener: "Hello!",
+    rows: [["My name is","Natalia"],["I am from","Moscow"],["I like","music"],["I love","books"]]
+  },
+  footerEn: "Well done, Natalia!",
+  footerRu: "Вы молодец! До следующего урока ♥"
 };
-
-/* ---------- Story: [bracketed] parts are clickable ---------- */
-const STORY = [
-  ["[Hello]!", "Привет!"],
-  ["[My name is] [Natalia].", "Меня зовут Наталья."],
-  ["[I am] [Russian]. [I am] [from] [Moscow].", "Я русская. Я из Москвы."],
-  ["[It is] [a] [big] [and] [beautiful] [city].", "Это большой и красивый город."],
-  ["[I like] [music] [and] [art]. [I like] [to paint].", "Мне нравится музыка и искусство. Мне нравится рисовать."],
-  ["[I love] [books] [and] [long] [walks].", "Я люблю книги и долгие прогулки."],
-  ["[I like] [coffee] [in the morning].", "Мне нравится кофе утром."],
-  ["[In the evening] [I listen to] [music] [and] [I read].", "Вечером я слушаю музыку и читаю."],
-  ["[I love] [my] [life]!", "Я люблю свою жизнь!"],
-  ["[Thank you] [very much]! [Goodbye]!", "Большое спасибо! До свидания!"]
-];
-
-const story = document.getElementById('story');
-const plain = s => s.replace(/[\[\]]/g,'');
-STORY.forEach(([en, ru]) => {
-  const p = document.createElement('p');
-  p.innerHTML = en.replace(/\[([^\]]+)\]/g, (m, w) =>
-    `<span class="w" tabindex="0" data-k="${w.toLowerCase()}">${w}</span>`);
-  story.appendChild(p);
-  const r = document.createElement('div');
-  r.className = 'ru-line'; r.textContent = ru;
-  story.appendChild(r);
-});
-
-/* ---------- Speech ---------- */
-let enVoice = null;
-function pickVoice(){
-  const vs = speechSynthesis.getVoices();
-  enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /female|samantha|zira|jenny|aria/i.test(v.name))
-         || vs.find(v => /en[-_](US|GB)/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
-}
-if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, rate=0.8){
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US'; u.rate = rate; if (enVoice) u.voice = enVoice;
-  speechSynthesis.speak(u);
-}
-
-/* ---------- Tooltip ---------- */
-const tip = document.getElementById('tip');
-let current = null;
-function showTip(el){
-  const k = el.dataset.k, d = DICT[k]; if (!d) return;
-  document.querySelectorAll('.w.active').forEach(x => x.classList.remove('active'));
-  el.classList.add('active'); current = el;
-  tip.querySelector('.en').textContent = el.textContent;
-  tip.querySelector('.pr').textContent = d[1] || '';
-  tip.querySelector('.ru').textContent = d[0];
-  tip.querySelector('.note').textContent = d[2] || '';
-  tip.classList.add('on');
-  const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
-  let left = r.left + r.width/2 - t.width/2;
-  left = Math.max(10, Math.min(left, window.innerWidth - t.width - 10));
-  let top = r.top - t.height - 10;
-  if (top < 10) top = r.bottom + 10;
-  tip.style.left = left + 'px'; tip.style.top = top + 'px';
-  say(el.textContent);
-}
-function hideTip(){ tip.classList.remove('on'); document.querySelectorAll('.w.active').forEach(x=>x.classList.remove('active')); current=null; }
-story.addEventListener('click', e => { const w = e.target.closest('.w'); if (w){ e.stopPropagation(); showTip(w); } });
-story.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.classList.contains('w')){ e.preventDefault(); showTip(e.target);} });
-tip.querySelector('.say').addEventListener('click', e => { e.stopPropagation(); if (current) say(current.textContent, .7); });
-tip.addEventListener('click', e => e.stopPropagation());
-document.addEventListener('click', hideTip);
-window.addEventListener('scroll', hideTip, {passive:true});
-
-document.getElementById('readAll').onclick = () => say(STORY.map(s => plain(s[0])).join(' '), .78);
-const tg = document.getElementById('toggleRu');
-tg.onclick = () => {
-  const on = story.classList.toggle('show-ru');
-  tg.textContent = on ? 'Скрыть перевод' : 'Показать перевод';
-};
-
-/* ---------- Vocabulary cards ---------- */
-const VOCAB = [
-  ["hello","👋"],["my name is","💌"],["Russian","🪆"],["from","📍"],["Moscow","🏙️"],
-  ["beautiful","🌹"],["city","🌆"],["music","🎵"],["art","🎨"],["to paint","🖌️"],
-  ["books","📚"],["walks","🚶‍♀️"],["coffee","☕"],["morning","🌅"],["evening","🌙"],["life","💖"]
-];
-const extra = { "morning":["утро","[мóрнинг]"], "evening":["вечер","[и́внинг]"] };
-const vocab = document.getElementById('vocab');
-VOCAB.forEach(([w, emo]) => {
-  const d = DICT[w.toLowerCase()] || extra[w];
-  const c = document.createElement('div');
-  c.className = 'flip';
-  c.innerHTML = `<div class="flip-in">
-      <div class="face front"><span class="emoji">${emo}</span><span class="e">${w}</span><span class="p">${d[1]}</span></div>
-      <div class="face back">${d[0]}</div></div>`;
-  c.onclick = () => { c.classList.toggle('turned'); if (c.classList.contains('turned')) say(w); };
-  vocab.appendChild(c);
-});
-
-/* ---------- Quiz helpers ---------- */
-const shuffle = a => a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
-function buildQuiz(boxId, scoreId, items, render){
-  const box = document.getElementById(boxId), sc = document.getElementById(scoreId);
-  let done = 0, good = 0;
-  items.forEach(it => {
-    const q = document.createElement('div'); q.className = 'q';
-    q.innerHTML = `<div class="qt">${render(it)}</div><div class="opts"></div>`;
-    const opts = q.querySelector('.opts');
-    let tried = false;
-    shuffle(it.options).forEach(o => {
-      const b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
-      b.onclick = () => {
-        if (o === it.answer){
-          b.classList.add('right');
-          opts.querySelectorAll('.opt').forEach(x => x.disabled = true);
-          const bl = q.querySelector('.blank'); if (bl) bl.textContent = o;
-          if (it.say) say(it.say(o));
-          done++; if (!tried) good++;
-          if (done === items.length) sc.textContent = good === items.length
-            ? `Perfect! ${good}/${items.length} ♥ Отлично!`
-            : `Good! ${good}/${items.length} ♥ Хорошо!`;
-        } else { tried = true; b.classList.add('wrong'); setTimeout(()=>b.classList.remove('wrong'),400); }
-      };
-      opts.appendChild(b);
-    });
-    box.appendChild(q);
-  });
-}
-
-buildQuiz('quiz1','score1', [
-  {q:"beautiful", answer:"красивый", options:["красивый","большой","длинный"]},
-  {q:"city",      answer:"город",    options:["кофе","город","жизнь"]},
-  {q:"I love",    answer:"я люблю",  options:["я читаю","я слушаю","я люблю"]},
-  {q:"books",     answer:"книги",    options:["книги","прогулки","музыка"]},
-  {q:"in the evening", answer:"вечером", options:["утром","вечером","из Москвы"]}
-], it => `<span class="big">${it.q}</span> — это…`);
-
-buildQuiz('quiz2','score2', [
-  {pre:"My", post:"is Natalia.", answer:"name", options:["name","city","love"], ru:"Меня зовут Наталья."},
-  {pre:"I am", post:"Moscow.", answer:"from", options:["and","from","my"], ru:"Я из Москвы."},
-  {pre:"I", post:"music.", answer:"like", options:["like","am","is"], ru:"Мне нравится музыка."},
-  {pre:"I am", post:".", answer:"Russian", options:["Moscow","Russian","coffee"], ru:"Я русская."},
-  {pre:"I love my", post:"!", answer:"life", options:["life","walks","big"], ru:"Я люблю свою жизнь!"}
-].map(it => ({...it, say: o => `${it.pre} ${o} ${it.post}`.replace(' .', '.').replace(' !','!')})),
- it => `<span class="big">${it.pre} <span class="blank">…</span> ${it.post}</span><br><small style="color:var(--muted);font-weight:400">${it.ru}</small>`);
-
-/* ---------- Your turn ---------- */
-let letterText = '';
-document.getElementById('makeLetter').onclick = () => {
-  const v = id => document.getElementById(id).value.trim() || document.getElementById(id).placeholder;
-  letterText = `Hello!\nMy name is ${v('i1')}.\nI am from ${v('i2')}.\nI like ${v('i3')}.\nI love ${v('i4')}.`;
-  const l = document.getElementById('letter');
-  l.textContent = letterText + '\n♥';
-  l.classList.add('on');
-};
-document.getElementById('sayLetter').onclick = () => {
-  if (!letterText) document.getElementById('makeLetter').click();
-  say(letterText.replace(/\n/g,' '), .8);
-};
-
-/* ---------- Falling petals ---------- */
-const petals = document.getElementById('petals');
-const kinds = ['🌸','♥','🌷','♡'];
-for (let i=0;i<14;i++){
-  const s = document.createElement('span'); s.className='petal';
-  s.textContent = kinds[i % kinds.length];
-  s.style.left = Math.random()*100 + 'vw';
-  s.style.animationDuration = 12 + Math.random()*14 + 's';
-  s.style.animationDelay = -Math.random()*20 + 's';
-  s.style.fontSize = 12 + Math.random()*12 + 'px';
-  s.style.color = i%2 ? '#e8a1b0' : '#c9a36a';
-  petals.appendChild(s);
-}
 </script>
+<script src="engine.js"></script>
 </body>
 </html>
