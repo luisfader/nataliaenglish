@@ -149,3 +149,15 @@ footer .script{font-size:34px}
   section.card{padding:22px 16px}
   .rule{grid-template-columns:1fr}
 }
+
+/* LitFader fox */
+.fox-hero{display:block;width:118px;height:118px;margin:0 auto 6px;filter:drop-shadow(0 8px 14px rgba(196,82,29,.18));
+  animation:foxbob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes foxbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.fox-say{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.fox-say img{width:54px;height:54px;flex:none}
+.fox-say p{position:relative;margin:0;font-size:14px;color:var(--muted);background:var(--blush-2);border-radius:14px;padding:10px 14px}
+.fox-say p::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:0;border-right-color:var(--blush-2)}
+.fox-pop{width:44px;height:44px;vertical-align:middle;margin-right:6px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}to{transform:scale(1)}}
+.fox-foot{width:86px;height:86px;display:block;margin:0 auto -4px;animation:foxbob 3.6s ease-in-out infinite}

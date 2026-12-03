@@ -6,7 +6,8 @@ const LESSONS = [
   {n:1, href:'index.html',   t:'Hello'},
   {n:2, href:'lesson2.html', t:'This is Luis'},
   {n:3, href:'lesson3.html', t:'Our day'},
-  {n:4, href:'lesson4.html', t:'A date'}
+  {n:4, href:'lesson4.html', t:'A date'},
+  {n:5, href:'test.html', t:'Test', label:'Test ♥'}
 ];
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const plain = s => s.replace(/\[([^\]|]+)(\|[^\]]+)?\]/g,'$1');
@@ -18,12 +19,13 @@ const store = {
 /* ---------- Page skeleton ---------- */
 const app = document.getElementById('app');
 const navHtml = LESSONS.map(x =>
-  `<a href="${x.href}" class="${x.n===L.num?'cur':''}">Lesson ${x.n}${store.get('ne-done-'+x.n)?'<span class="ck">✓</span>':''}</a>`).join('');
+  `<a href="${x.href}" class="${x.n===L.num?'cur':''}">${x.label || 'Lesson ' + x.n}${store.get('ne-done-'+x.n)?'<span class="ck">✓</span>':''}</a>`).join('');
 const prev = LESSONS.find(x => x.n === L.num-1), next = LESSONS.find(x => x.n === L.num+1);
 
 app.innerHTML = `
   <nav class="lnav">${navHtml}</nav>
   <header class="hero">
+    <img class="fox-hero" src="fox.png" alt="Лисёнок LitFader">
     <span class="badge">Lesson ${L.num} · Урок ${L.num}</span>
     <h1>${esc(L.title)}</h1>
     <p class="script">${esc(L.script)}</p>
@@ -34,7 +36,7 @@ app.innerHTML = `
   <section class="card">
     <h2>${esc(L.textTitle)}</h2>
     <p class="sub">${esc(L.textSub)}</p>
-    <p class="hint">👆 Нажмите на любое подчёркнутое слово. 🔊 Кнопка внизу прочитает весь текст.</p>
+    <div class="fox-say"><img src="fox.png" alt=""><p>👆 Нажмите на любое подчёркнутое слово. 🔊 Кнопка внизу прочитает весь текст.</p></div>
     ${L.portrait ? `<div class="portrait"><div class="avatar">${esc(L.portrait.initial)}</div>
       <div><div class="name">${esc(L.portrait.name)}</div><div class="place">${esc(L.portrait.place)}</div></div></div>` : ''}
     <div class="story" id="story"></div>
@@ -80,11 +82,12 @@ app.innerHTML = `
   </section>
 
   <footer>
+    <img class="fox-foot" src="fox.png" alt="">
     <p class="script">${esc(L.footerEn)}</p>
     <p>${esc(L.footerRu)}</p>
     <div class="pager">
       ${prev ? `<a class="btn ghost" href="${prev.href}">← Lesson ${prev.n}</a>` : '<span></span>'}
-      ${next ? `<a class="btn" href="${next.href}">Lesson ${next.n} →</a>` : '<span></span>'}
+      ${next ? `<a class="btn" href="${next.href}">${next.label || 'Lesson ' + next.n} →</a>` : '<span></span>'}
     </div>
   </footer>`;
 
@@ -207,7 +210,7 @@ function buildQuiz(boxId, scoreId, items, render, sayFn){
           say(sayFn(it, o));
           done++; if (!tried) good++;
           if (done === items.length){
-            sc.textContent = good === items.length ? `Perfect! ${good}/${items.length} ♥ Отлично!` : `Good! ${good}/${items.length} ♥ Хорошо!`;
+            sc.innerHTML = `<img class="fox-pop" src="fox.png" alt="">` + (good === items.length ? `Perfect! ${good}/${items.length} ♥ Отлично!` : `Good! ${good}/${items.length} ♥ Хорошо!`);
             if (++finished === 2) store.set('ne-done-' + L.num, '1');
           }
         } else { tried = true; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 400); }

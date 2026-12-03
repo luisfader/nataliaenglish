@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test · Lessons 1–4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .progress{height:10px;background:var(--blush-2);border-radius:999px;overflow:hidden;margin:4px 0 6px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e07b8f,var(--rose));border-radius:999px;transition:width .4s}
+  .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:14px}
+  .part{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rose-dark);
+    background:var(--blush);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+  .task{color:var(--muted);font-size:15px;margin:0 0 8px}
+  .prompt{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,5vw,32px);font-weight:600;color:var(--rose-dark);line-height:1.25;margin:0 0 6px}
+  .prompt .blank{min-width:80px}
+  .prompt-ru{color:var(--muted);font-size:15px;margin:0 0 16px}
+  .reading{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.6;background:var(--blush-2);border-radius:16px;padding:14px 18px;margin:0 0 16px}
+  .opts.col{flex-direction:column;align-items:stretch}
+  .opts.col .opt{text-align:left;border-radius:14px}
+  .listen{font-size:38px;width:90px;height:90px;border-radius:50%;border:none;cursor:pointer;background:var(--rose);color:#fff;
+    box-shadow:0 10px 24px rgba(200,80,107,.3);margin:4px 0 18px;transition:transform .15s}
+  .listen:hover{transform:scale(1.05)}
+  .fox-react{display:flex;align-items:center;gap:12px;min-height:70px;margin-top:16px}
+  .fox-react img{width:64px;height:64px;transition:transform .3s}
+  .fox-react.happy img{animation:jump .6s}
+  .fox-react.sad img{animation:tilt .6s}
+  @keyframes jump{30%{transform:translateY(-16px) rotate(-6deg)}60%{transform:translateY(0)}80%{transform:translateY(-5px)}}
+  @keyframes tilt{30%{transform:rotate(-12deg)}70%{transform:rotate(8deg)}}
+  .fox-react .bubble{background:var(--blush-2);border-radius:14px;padding:10px 14px;font-size:15px;flex:1}
+  .fox-react .bubble b{color:var(--rose-dark)}
+  .next-row{display:flex;justify-content:flex-end;margin-top:12px}
+  .hidden{display:none !important}
+
+  .cert{position:relative;text-align:center;padding:34px 22px;border-radius:22px;background:
+      linear-gradient(#fffaf8,#fffaf8) padding-box,
+      linear-gradient(135deg,var(--gold),#f2c8d1,var(--gold)) border-box;
+    border:3px solid transparent;box-shadow:var(--shadow)}
+  .cert .small{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700}
+  .cert h2{font-size:40px;margin:6px 0}
+  .cert .who{font-family:'Great Vibes',cursive;font-size:54px;color:var(--rose-dark);line-height:1.1;margin:8px 0}
+  .cert .big-score{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:600;color:var(--rose)}
+  .cert img{width:120px;height:120px;animation:foxbob 3.2s ease-in-out infinite}
+  .cert .stars{font-size:26px;letter-spacing:6px;color:var(--gold)}
+  .review{text-align:left;margin-top:18px}
+  .review li{margin:6px 0;font-size:15px}
+  .review b{color:var(--rose-dark)}
+</style>
+</head>
+<body>
+<main id="app">
+  <nav class="lnav" id="nav"></nav>
+  <header class="hero">
+    <img class="fox-hero" src="fox.png" alt="Лисёнок LitFader">
+    <span class="badge">Test · Тест</span>
+    <h1>Lessons 1 – 4</h1>
+    <p class="script">show what you know, Natalia</p>
+    <p class="lead">Наталья, это небольшой тест по первым четырём урокам: слова, грамматика, аудирование и чтение. Не волнуйтесь — лисёнок будет рядом и подскажет ♥</p>
+    <div class="heart-line">♥</div>
+  </header>
+
+  <section class="card" id="start">
+    <h2>Before we start</h2>
+    <p class="sub">Перед началом</p>
+    <div class="fox-say"><img src="fox.png" alt=""><p>В тесте 20 вопросов. На каждый вопрос — одна попытка. В конце Вы получите сертификат ♥</p></div>
+    <div class="tools"><button class="btn" id="go">Start · Начать ♥</button></div>
+  </section>
+
+  <section class="card hidden" id="quiz">
+    <div class="meta"><span id="count"></span><span id="pts"></span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="qbox"></div>
+    <div class="fox-react" id="react"><img src="fox.png" alt=""><div class="bubble" id="bubble">Выберите ответ ♥</div></div>
+    <div class="next-row"><button class="btn hidden" id="next">Дальше →</button></div>
+  </section>
+
+  <section class="hidden" id="result"></section>
+
+  <footer>
+    <div class="pager">
+      <a class="btn ghost" href="lesson4.html">← Lesson 4</a>
+      <a class="btn ghost" href="index.html">Lesson 1 ↺</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const LESSONS = [
+  {n:1, href:'index.html'},{n:2, href:'lesson2.html'},{n:3, href:'lesson3.html'},{n:4, href:'lesson4.html'},
+  {n:5, href:'test.html', label:'Test ♥'}
+];
+document.getElementById('nav').innerHTML = LESSONS.map(x =>
+  `<a href="${x.href}" class="${x.n===5?'cur':''}">${x.label || 'Lesson ' + x.n}${store.get('ne-done-'+x.n)?'<span class="ck">✓</span>':''}</a>`).join('');
+
+/* ---------- Speech ---------- */
+const canSpeak = 'speechSynthesis' in window;
+let enVoice = null;
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  enVoice = vs.find(v => /en[-_]US/i.test(v.lang) && /female|samantha|zira|jenny|aria/i.test(v.name))
+         || vs.find(v => /en[-_](US|GB)/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if (canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate){
+  if (!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US'; u.rate = rate || 0.8; if (enVoice) u.voice = enVoice;
+  speechSynthesis.speak(u);
+}
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+
+/* ---------- Questions ---------- */
+const READING = "Natalia is from Moscow. She likes to paint and she loves books. Her boyfriend is Luis. He is from Argentina. He is a musician. Today is Saturday. They have a date in a café. Luis gives her red roses.";
+const READING_RU = "Наталья из Москвы. Ей нравится рисовать, и она любит книги. Её любимого зовут Луис. Он из Аргентины. Он музыкант. Сегодня суббота. У них свидание в кафе. Луис дарит ей красные розы.";
+
+const PARTS = {
+  w: "Part 1 · Words",
+  t: "Part 2 · Translation",
+  g: "Part 3 · Grammar",
+  l: "Part 4 · Listening",
+  r: "Part 5 · Reading"
+};
+let Q = [
+  // Words — choose the translation
+  {p:'w', task:"Выберите перевод", prompt:"beautiful", answer:"красивый", options:["красивый","большой","добрый"], speak:"beautiful", from:1},
+  {p:'w', task:"Выберите перевод", prompt:"together", answer:"вместе", options:["далеко","вместе","потом"], speak:"together", from:2},
+  {p:'w', task:"Выберите перевод", prompt:"kind", answer:"добрый", options:["умный","счастливый","добрый"], speak:"kind", from:2},
+  {p:'w', task:"Выберите перевод", prompt:"dinner", answer:"ужин", options:["ужин","молоко","утро"], speak:"dinner", from:3},
+  {p:'w', task:"Выберите перевод", prompt:"a date", answer:"свидание", options:["суббота","подарок","свидание"], speak:"a date", from:4},
+  // Translation RU → EN
+  {p:'t', task:"Как сказать по-английски?", prompt:"Меня зовут Наталья.", answer:"My name is Natalia.",
+   options:["My name is Natalia.","I name is Natalia.","My name Natalia is."], col:true, from:1},
+  {p:'t', task:"Как сказать по-английски?", prompt:"Он из Аргентины.", answer:"He is from Argentina.",
+   options:["He from Argentina.","He is from Argentina.","She is from Argentina."], col:true, from:2},
+  {p:'t', task:"Как сказать по-английски?", prompt:"Мы вместе готовим ужин.", answer:"We cook dinner together.",
+   options:["We cooks dinner together.","We cook dinner together.","We are dinner together."], col:true, from:3},
+  {p:'t', task:"Как сказать по-английски?", prompt:"Я бы хотела чашку чая, пожалуйста.", answer:"I would like a cup of tea, please.",
+   options:["I would like a cup of tea, please.","I like a piece of tea, please.","I would love a cup of coffee, thank you."], col:true, from:4},
+  // Grammar — fill the gap
+  {p:'g', task:"Вставьте пропущенное слово", pre:"She", post:"from Russia.", ru:"Она из России.", answer:"is", options:["am","is","are"], from:2},
+  {p:'g', task:"Вставьте пропущенное слово", pre:"We", post:"happy together.", ru:"Мы счастливы вместе.", answer:"are", options:["is","am","are"], from:2},
+  {p:'g', task:"Вставьте пропущенное слово", pre:"", post:"name is Luis.", ru:"Его зовут Луис.", answer:"His", options:["Her","His","He"], from:2},
+  {p:'g', task:"Вставьте пропущенное слово", pre:"Luis", post:"the piano.", ru:"Луис играет на пианино.", answer:"plays", options:["play","plays","is"], from:3},
+  {p:'g', task:"Вставьте пропущенное слово", pre:"I go to bed", post:"eleven.", ru:"Я ложусь спать в одиннадцать.", answer:"at", options:["in","from","at"], from:3},
+  // Listening
+  {p:'l', task:"Послушайте и выберите, что Вы услышали", listen:"Good night", answer:"Good night", options:["Good morning","Good night","Good evening"], from:3},
+  {p:'l', task:"Послушайте и выберите, что Вы услышали", listen:"seven", answer:"seven", options:["eleven","seven","nine"], from:3},
+  {p:'l', task:"Послушайте и выберите перевод", listen:"red roses", answer:"красные розы", options:["красные розы","белые розы","розовый торт"], from:4},
+  // Reading
+  {p:'r', task:"Прочитайте текст и ответьте", read:true, prompt:"Where is Natalia from?", ru:"Откуда Наталья?", answer:"Moscow", options:["Argentina","Moscow","the café"], from:1},
+  {p:'r', task:"Прочитайте текст и ответьте", read:true, prompt:"What is Luis?", ru:"Кто Луис по профессии?", answer:"a musician", options:["a writer","a waiter","a musician"], from:2},
+  {p:'r', task:"Прочитайте текст и ответьте", read:true, prompt:"What colour are the roses?", ru:"Какого цвета розы?", answer:"red", options:["white","pink","red"], from:4}
+];
+if (!canSpeak) Q = Q.filter(q => q.p !== 'l');   // no audio in this browser → skip listening
+
+const GOOD = ["Perfect! Отлично!","Yes! Правильно!","Great! Молодец!","Wonderful! Чудесно!","Bravo! Браво!"];
+const OOPS = ["Ничего страшного!","Почти! Не расстраивайтесь.","Бывает — это тоже учёба."];
+
+let i = 0, score = 0, wrong = [];
+const $ = id => document.getElementById(id);
+const tidy = s => s.replace(/\s+([.,!?])/g, '$1').replace(/\s+/g, ' ').trim();
+
+$('go').onclick = () => { $('start').classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
+$('next').onclick = () => { i++; i < Q.length ? show() : finish(); };
+
+function show(){
+  const q = Q[i];
+  $('count').textContent = `Вопрос ${i+1} из ${Q.length}`;
+  $('pts').textContent = `♥ ${score}`;
+  $('bar').style.width = (i / Q.length * 100) + '%';
+  $('next').classList.add('hidden');
+  $('react').className = 'fox-react';
+  $('bubble').textContent = q.p === 'l' ? 'Нажмите на кнопку и послушайте ♥' : 'Выберите ответ ♥';
+
+  let h = `<span class="part">${PARTS[q.p]}</span><p class="task">${esc(q.task)}</p>`;
+  if (q.read) h += `<div class="reading">${esc(READING)}</div>`;
+  if (q.listen) h += `<button class="listen" id="play" aria-label="Послушать">🔊</button>`;
+  else if (q.p === 'g') h += `<p class="prompt">${esc(q.pre)} <span class="blank">…</span> ${esc(q.post)}</p><p class="prompt-ru">${esc(q.ru)}</p>`;
+  else h += `<p class="prompt">${esc(q.prompt)}</p>${q.ru ? `<p class="prompt-ru">${esc(q.ru)}</p>` : ''}`;
+  h += `<div class="opts${q.col ? ' col' : ''}" id="opts"></div>`;
+  $('qbox').innerHTML = h;
+
+  if (q.listen){ $('play').onclick = () => say(q.listen, .75); setTimeout(() => say(q.listen, .75), 350); }
+  else if (q.speak) say(q.speak);
+
+  const opts = $('opts');
+  shuffle(q.options).forEach(o => {
+    const b = document.createElement('button'); b.className = 'opt'; b.textContent = o;
+    b.onclick = () => answer(q, o, b);
+    opts.appendChild(b);
+  });
+  window.scrollTo({top: $('quiz').offsetTop - 12, behavior: 'smooth'});
+}
+
+function answer(q, o, b){
+  const all = [...$('opts').querySelectorAll('.opt')];
+  all.forEach(x => { x.disabled = true; if (x.textContent === q.answer) x.classList.add('right'); });
+  const bl = document.querySelector('.prompt .blank'); if (bl) bl.textContent = q.answer;
+  const react = $('react');
+  if (o === q.answer){
+    score++;
+    react.className = 'fox-react happy';
+    $('bubble').innerHTML = `<b>${GOOD[Math.floor(Math.random()*GOOD.length)]}</b> ♥`;
+  } else {
+    b.classList.add('wrong');
+    wrong.push(q);
+    react.className = 'fox-react sad';
+    $('bubble').innerHTML = `${OOPS[Math.floor(Math.random()*OOPS.length)]} Правильно: <b>${esc(q.answer)}</b>`;
+  }
+  // say the English part aloud
+  if (q.p === 'g') say(tidy(`${q.pre} ${q.answer} ${q.post}`));
+  else if (q.p === 't') say(q.answer);
+  else if (q.p === 'r') say(q.answer);
+  $('pts').textContent = `♥ ${score}`;
+  $('next').textContent = i === Q.length - 1 ? 'Результат ♥' : 'Дальше →';
+  $('next').classList.remove('hidden');
+}
+
+function finish(){
+  $('bar').style.width = '100%';
+  $('quiz').classList.add('hidden');
+  const n = Q.length, pct = score / n;
+  const stars = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
+  const verdict = pct >= .9 ? ["Excellent!", "Превосходно! Вы прекрасно знаете первые четыре урока."]
+                : pct >= .7 ? ["Very good!", "Очень хорошо! Ещё чуть-чуть — и будет идеально."]
+                : ["Good start!", "Хорошее начало! Давайте повторим уроки и попробуем ещё раз."];
+  if (pct >= .7) store.set('ne-done-5', '1');
+  const date = new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'long', year:'numeric'});
+  const lessonsToReview = [...new Set(wrong.map(q => q.from))].sort();
+  const r = $('result');
+  r.innerHTML = `
+    <div class="cert">
+      <img src="fox.png" alt="">
+      <div class="small">Certificate · Сертификат</div>
+      <h2>${verdict[0]}</h2>
+      <div class="who">Natalia</div>
+      <p>успешно прошла тест<br><b>English · Lessons 1 – 4</b></p>
+      <div class="big-score">${score} / ${n}</div>
+      <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+      <p>${verdict[1]}</p>
+      <p class="sub" style="margin:14px 0 0">${date} · with love ♥</p>
+      ${lessonsToReview.length ? `<div class="review"><p><b>Что стоит повторить:</b></p><ul>${
+        lessonsToReview.map(n => `<li><a href="${LESSONS[n-1].href}">Lesson ${n}</a></li>`).join('')}</ul></div>` : ''}
+      <div class="tools" style="justify-content:center">
+        <button class="btn" id="again">Пройти ещё раз ↺</button>
+      </div>
+    </div>`;
+  r.classList.remove('hidden');
+  say(score === n ? "Perfect! Well done, Natalia!" : "Well done, Natalia!");
+  $('again').onclick = () => { i = 0; score = 0; wrong = []; Q = shuffleWithinParts(Q); r.classList.add('hidden'); $('quiz').classList.remove('hidden'); show(); };
+  window.scrollTo({top: r.offsetTop - 12, behavior: 'smooth'});
+}
+function shuffleWithinParts(list){
+  const order = ['w','t','g','l','r'];
+  return order.flatMap(p => shuffle(list.filter(q => q.p === p)));
+}
+
+/* ---------- Petals ---------- */
+const petals = document.createElement('div'); petals.className = 'petals';
+document.body.prepend(petals);
+const kinds = ['🌸','♥','🌷','♡'];
+for (let k = 0; k < 14; k++){
+  const s = document.createElement('span'); s.className = 'petal';
+  s.textContent = kinds[k % kinds.length];
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = 12 + Math.random() * 14 + 's';
+  s.style.animationDelay = -Math.random() * 20 + 's';
+  s.style.fontSize = 12 + Math.random() * 12 + 'px';
+  s.style.color = k % 2 ? '#e8a1b0' : '#c9a36a';
+  petals.appendChild(s);
+}
+})();
+</script>
+</body>
+</html>
